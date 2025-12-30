@@ -1,0 +1,1286 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Noto Sans SC', sans-serif;
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-primary text-primary-text antialiased;
+  }
+
+  /* 滚动条美化 */
+  ::-webkit-scrollbar {
+    @apply w-1.5;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-secondary;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-accent/40 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-accent/70;
+  }
+  
+  /* 文本选择样式 */
+  ::selection {
+    @apply bg-accent/30 text-primary-text;
+  }
+}
+
+@layer components {
+  .container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  
+  /* 大屏幕优化容器宽度 */
+  @media (min-width: 1280px) {
+    .container {
+      max-width: 1400px;
+      padding-left: 2.5rem;
+      padding-right: 2.5rem;
+    }
+  }
+  
+  @media (min-width: 1536px) {
+    .container {
+      max-width: 1600px;
+      padding-left: 3rem;
+      padding-right: 3rem;
+    }
+  }
+  
+  .btn {
+    @apply px-4 py-2 rounded-md font-medium transition-all duration-300 relative overflow-hidden shadow-sm;
+  }
+  
+  .btn::before {
+    content: '';
+    @apply absolute inset-0 opacity-0 bg-white/10 transition-opacity duration-300;
+  }
+  
+  .btn:hover::before {
+    @apply opacity-100;
+  }
+  
+  .btn:active {
+    @apply transform scale-[0.98];
+  }
+  
+  .btn-primary {
+    @apply bg-accent text-primary-text hover:bg-opacity-90;
+  }
+  
+  .hover-zoom {
+    @apply transition-all duration-300 ease-in-out;
+  }
+  
+  .hover-zoom:hover {
+    @apply scale-[1.02] shadow-lg;
+  }
+
+  /* 玻璃拟态效果 */
+  .glassmorphism {
+    @apply backdrop-blur-md bg-white/10 border border-white/10;
+  }
+
+  /* 文本渐变效果 */
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary-text via-accent-light to-primary-text;
+  }
+
+  /* 光晕效果 */
+  .glow {
+    @apply relative;
+  }
+
+  .glow::after {
+    content: '';
+    @apply absolute -inset-px rounded-md opacity-0 transition-opacity duration-300;
+    background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), rgba(200, 169, 126, 0.4) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .glow:hover::after {
+    @apply opacity-100;
+  }
+
+  /* 文本截断 */
+  .line-clamp-1 {
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+/* 瀑布流布局样式升级 */
+.masonry-grid {
+  display: flex;
+  width: 100%;
+  margin-left: -24px; /* 增加间距 */
+  perspective: 2000px; /* 3D视觉效果 */
+}
+
+.masonry-grid-column {
+  padding-left: 24px; /* 增加间距 */
+  background-clip: padding-box;
+}
+
+.masonry-photo-wrapper {
+  will-change: transform;
+  transform: translateZ(0);
+  transform-style: preserve-3d;
+  perspective: 1200px;
+  transition: transform 0.25s cubic-bezier(0.17, 0.67, 0.83, 0.67);
+  z-index: 1;
+  position: relative;
+}
+
+/* 奇偶照片不同的效果 */
+.masonry-photo-wrapper.photo-odd:hover {
+  z-index: 10;
+  transform: scale(1.05) rotateY(5deg) !important;
+}
+
+.masonry-photo-wrapper.photo-even:hover {
+  z-index: 10;
+  transform: scale(1.05) rotateY(-5deg) !important;
+}
+
+/* 移动端优化 - 对点击状态的照片应用特效 */
+@media (max-width: 767px) {
+  .masonry-grid {
+    margin-left: -12px; /* 移动端减小间距 */
+  }
+  
+  .masonry-grid-column {
+    padding-left: 12px; /* 移动端减小间距 */
+  }
+
+  .masonry-photo-wrapper {
+    margin-bottom: 12px; /* 移动端减小间距 */
+    transition: transform 0.3s ease;
+  }
+  
+  /* 移动端点击时的效果 */
+  .masonry-photo-wrapper:active {
+    transform: scale(0.98) !important;
+    z-index: 10;
+  }
+  
+  /* 移动端适配单列布局 */
+  .masonry-item {
+    margin-bottom: 16px;
+    border-radius: 12px; /* 移动端更大的圆角，更加明显 */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(166, 124, 82, 0.1); /* 移动端更强的阴影 */
+    transform: none !important; /* 防止复杂的3D变换在移动端导致性能问题 */
+  }
+}
+
+.masonry-item {
+  margin-bottom: 30px; /* 增加间距 */
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px; /* 圆角更大 */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(0, 0, 0, 0.05); /* 更明显的阴影 */
+  transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  backface-visibility: hidden; /* 提高性能 */
+}
+
+.masonry-item:hover {
+  transform: translateY(-12px) scale(1.02);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 20px rgba(166, 124, 82, 0.3);
+}
+
+/* 照片悬停特效 */
+.masonry-item::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at 50% 50%, transparent 40%, rgba(0, 0, 0, 0.4) 100%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.masonry-item:hover::after {
+  opacity: 0.7;
+}
+
+/* 照片边框发光效果 */
+.masonry-item::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 0px solid rgba(166, 124, 82, 0);
+  border-radius: 10px;
+  transition: all 0.4s ease;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.masonry-item:hover::before {
+  border-width: 2px;
+  border-color: rgba(166, 124, 82, 0.5);
+  box-shadow: 
+    inset 0 0 20px rgba(166, 124, 82, 0.2),
+    0 0 15px rgba(166, 124, 82, 0.3);
+}
+
+/* 移动端点击效果优化 */
+@media (max-width: 767px) {
+  .masonry-item:active::after {
+    opacity: 0.7;
+  }
+  
+  .masonry-item:active::before {
+    border-width: 2px;
+    border-color: rgba(166, 124, 82, 0.5);
+    box-shadow: 
+      inset 0 0 20px rgba(166, 124, 82, 0.2),
+      0 0 15px rgba(166, 124, 82, 0.3);
+  }
+}
+
+/* 图片容器和原始比例保持 */
+.preserve-aspect-ratio {
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  background-color: rgba(10, 10, 10, 0.8);
+  transform-origin: center center;
+}
+
+.natural-img {
+  display: block;
+  max-width: 100%;
+  height: auto !important; /* 强制使用原始比例 */
+  object-fit: contain;
+  margin: 0 auto;
+  will-change: transform, filter; /* 性能优化 */
+  transform-origin: center center;
+}
+
+/* 图片加载过渡效果 */
+.image-loading {
+  filter: blur(15px);
+  transition: filter 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.image-loaded {
+  filter: blur(0);
+}
+
+/* 超炫酷照片悬停特效 */
+@media (min-width: 768px) {
+  .masonry-grid {
+    perspective: 2000px;
+  }
+  
+  .masonry-item {
+    transform: perspective(1000px) rotateY(0) rotateX(0);
+    transform-style: preserve-3d;
+  }
+  
+  .masonry-item:nth-child(odd):hover {
+    transform: perspective(1000px) translateY(-10px) rotateY(3deg) rotateX(-1deg) scale(1.03);
+  }
+  
+  .masonry-item:nth-child(even):hover {
+    transform: perspective(1000px) translateY(-10px) rotateY(-3deg) rotateX(1deg) scale(1.03);
+  }
+  
+  /* 照片内容前进效果 */
+  .masonry-item:hover img {
+    transform: translateZ(20px) scale(1.03);
+  }
+}
+
+/* 移动端图片触摸效果 */
+@media (max-width: 767px) {
+  .masonry-item:active img {
+    transform: scale(0.98);
+    filter: brightness(1.1) contrast(1.05);
+  }
+  
+  /* 移动端触摸时炫光效果 */
+  .masonry-item:active .photo-shine::after {
+    animation: mobile-shine 1s ease-out;
+    opacity: 1;
+  }
+  
+  @keyframes mobile-shine {
+    0% {
+      left: -100%;
+      opacity: 0;
+    }
+    50% {
+      opacity: 1;
+    }
+    100% {
+      left: 100%;
+      opacity: 0;
+    }
+  }
+  
+  /* 移动端照片滑动效果 - 在瀑布流中创建视觉动感 */
+  .masonry-photo-wrapper {
+    animation: slide-up-mobile 0.6s ease-out;
+  }
+  
+  @keyframes slide-up-mobile {
+    from { transform: translateY(30px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  
+  /* 移动端照片加载动画 */
+  .image-loading {
+    animation: pulse-brightness 1.5s infinite alternate;
+  }
+  
+  @keyframes pulse-brightness {
+    from { filter: blur(15px) brightness(0.8); }
+    to { filter: blur(15px) brightness(1.2); }
+  }
+}
+
+/* 分页导航样式 */
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 3rem;
+}
+
+.pagination-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin: 0 0.25rem;
+  border-radius: 0.5rem;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.pagination-button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(45deg, rgba(166, 124, 82, 0.2), rgba(200, 169, 126, 0.1));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.pagination-button:hover::before {
+  opacity: 1;
+}
+
+.pagination-button.active {
+  background-color: var(--accent);
+  color: white;
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(166, 124, 82, 0.3);
+}
+
+.pagination-button:not(.active):hover {
+  transform: translateY(-2px);
+}
+
+/* 移动端分页优化 */
+@media (max-width: 767px) {
+  .pagination-button {
+    width: 3rem;
+    height: 3rem;
+    margin: 0 0.3rem;
+  }
+  
+  .pagination-button:active {
+    transform: scale(0.9);
+    background-color: rgba(166, 124, 82, 0.2);
+  }
+}
+
+/* 键盘导航提示 */
+.keyboard-hint {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: rgba(10, 10, 10, 0.8);
+  backdrop-filter: blur(10px);
+  padding: 10px 20px;
+  border-radius: 30px;
+  border: 1px solid rgba(166, 124, 82, 0.2);
+  z-index: 100;
+  opacity: 0;
+  transition: opacity 0.3s, transform 0.3s;
+}
+
+.keyboard-hint.visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(-10px);
+}
+
+/* 自定义动画 */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes subtle-float {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(2px, -2px); }
+  50% { transform: translate(0, -4px); }
+  75% { transform: translate(-2px, -2px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(166, 124, 82, 0.2); }
+  50% { box-shadow: 0 0 30px rgba(166, 124, 82, 0.4); }
+}
+
+@keyframes shine {
+  0% {
+    background-position: -100% 0;
+  }
+  100% {
+    background-position: 300% 0;
+  }
+}
+
+.float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.subtle-float {
+  animation: subtle-float 10s ease-in-out infinite;
+}
+
+.pulse-glow {
+  animation: pulse-glow 4s ease-in-out infinite;
+}
+
+/* 照片炫光效果 */
+.photo-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.photo-shine::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 20%;
+  height: 200%;
+  opacity: 0;
+  transform: rotate(30deg);
+  background: rgba(255, 255, 255, 0.13);
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0.0) 0%,
+    rgba(255, 255, 255, 0.2) 50%,
+    rgba(255, 255, 255, 0.0) 100%
+  );
+}
+
+.masonry-item:hover .photo-shine::after {
+  animation: shine 1.5s ease-out;
+  opacity: 1;
+}
+
+/* 高级悬停效果 */
+.hover-lift {
+  transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.hover-lift:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+}
+
+/* 3D 效果 */
+.card-3d {
+  transform-style: preserve-3d;
+  perspective: 1000px;
+}
+
+.card-3d-content {
+  transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.card-3d:hover .card-3d-content {
+  transform: translateZ(30px);
+} 
+
+/* 新增：三列画廊布局优化 */
+.masonry-grid {
+  @apply flex -ml-6;
+  display: flex;
+  width: auto;
+}
+
+.masonry-grid-column {
+  @apply pl-6;
+  background-clip: padding-box;
+}
+
+/* 优化三列布局的间距 */
+@media (min-width: 1024px) {
+  .masonry-grid {
+    @apply -ml-8;
+  }
+  
+  .masonry-grid-column {
+    @apply pl-8;
+  }
+}
+
+/* 大屏幕优化 - 减少留白 */
+@media (min-width: 1280px) {
+  .masonry-grid {
+    @apply -ml-10;
+  }
+  
+  .masonry-grid-column {
+    @apply pl-10;
+  }
+}
+
+@media (min-width: 1536px) {
+  .masonry-grid {
+    @apply -ml-12;
+  }
+  
+  .masonry-grid-column {
+    @apply pl-12;
+  }
+}
+
+/* 简洁的悬停特效 */
+.masonry-photo-wrapper {
+  @apply relative transition-all duration-300 ease-out;
+  margin-bottom: 24px; /* 默认行间距 */
+}
+
+.masonry-photo-wrapper:hover {
+  @apply z-10;
+  transform: translateY(-2px);
+}
+
+/* 简化的光晕效果 */
+.masonry-photo-wrapper::before {
+  content: '';
+  @apply absolute -inset-1 rounded-lg opacity-0 transition-opacity duration-300;
+  background: radial-gradient(circle, rgba(166, 124, 82, 0.1) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.masonry-photo-wrapper:hover::before {
+  @apply opacity-100;
+}
+
+/* 图片悬停效果 */
+.masonry-photo-wrapper:hover img {
+  @apply transition-all duration-300;
+  transform: none;
+}
+
+/* 移动端优化 */
+@media (max-width: 767px) {
+  .masonry-grid {
+    @apply -ml-4;
+  }
+  
+  .masonry-grid-column {
+    @apply pl-4;
+  }
+  
+  .masonry-photo-wrapper {
+    margin-bottom: 16px; /* 移动端行间距 */
+  }
+  
+  .masonry-photo-wrapper:hover {
+    transform: translateY(-1px);
+  }
+  
+  .masonry-photo-wrapper:hover img {
+    transform: none;
+  }
+}
+
+/* 响应式行间距优化 */
+@media (min-width: 1024px) {
+  .masonry-photo-wrapper {
+    margin-bottom: 32px; /* 中屏幕行间距 */
+  }
+}
+
+@media (min-width: 1280px) {
+  .masonry-photo-wrapper {
+    margin-bottom: 40px; /* 大屏幕行间距 */
+  }
+}
+
+@media (min-width: 1536px) {
+  .masonry-photo-wrapper {
+    margin-bottom: 48px; /* 超大屏幕行间距 */
+  }
+}
+
+/* 无限滚动加载动画 */
+@keyframes loading-pulse {
+  0%, 100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+.loading-indicator {
+  animation: loading-pulse 1.5s ease-in-out infinite;
+}
+
+/* 图片加载时的渐变效果 */
+.image-loading {
+  @apply opacity-60 blur-sm;
+  transition: all 0.5s ease-out;
+}
+
+.image-loaded {
+  @apply opacity-100 blur-0;
+  transition: all 0.5s ease-out;
+}
+
+/* 悬停时的边框动画 */
+@keyframes border-glow {
+  0%, 100% {
+    border-color: rgba(166, 124, 82, 0.3);
+  }
+  50% {
+    border-color: rgba(166, 124, 82, 0.8);
+  }
+}
+
+.masonry-photo-wrapper:hover .border-glow {
+  animation: border-glow 2s ease-in-out infinite;
+}
+
+/* 图片信息面板的滑入效果 */
+@keyframes slide-up-info {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.info-panel {
+  animation: slide-up-info 0.4s ease-out;
+}
+
+/* 四角光点的闪烁效果 */
+@keyframes corner-glow {
+  0%, 100% {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+}
+
+.corner-glow {
+  animation: corner-glow 2s ease-in-out infinite;
+}
+
+/* 响应式三列布局优化 */
+@media (min-width: 1280px) {
+  .masonry-grid {
+    @apply -ml-8;
+  }
+  
+  .masonry-grid-column {
+    @apply pl-8;
+  }
+}
+
+@media (min-width: 1536px) {
+  .masonry-grid {
+    @apply -ml-10;
+  }
+  
+  .masonry-grid-column {
+    @apply pl-10;
+  }
+}
+
+/* 简洁的阴影效果 */
+.masonry-photo-wrapper:hover {
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* 图片加载完成后的淡入效果 */
+@keyframes fade-in-scale {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.image-fade-in {
+  animation: fade-in-scale 0.4s ease-out;
+}
+
+/* 移动端触摸反馈优化 */
+@media (max-width: 767px) {
+  .masonry-photo-wrapper:active {
+    transform: scale(0.99);
+    transition: transform 0.1s ease-out;
+  }
+  
+  .masonry-photo-wrapper:active img {
+    transform: none;
+  }
+}
+
+/* 加载更多按钮的脉冲效果 */
+@keyframes pulse-loading {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.8;
+  }
+}
+
+.pulse-loading {
+  animation: pulse-loading 1.5s ease-in-out infinite;
+}
+
+/* 画廊容器的背景渐变 */
+.gallery-container {
+  background: linear-gradient(
+    135deg,
+    rgba(166, 124, 82, 0.02) 0%,
+    rgba(10, 10, 10, 0) 50%,
+    rgba(166, 124, 82, 0.02) 100%
+  );
+}
+
+/* 移动端性能优化 */
+@media (max-width: 767px) {
+  .masonry-photo-wrapper:hover {
+    transform: translateY(-1px);
+  }
+  
+  .masonry-photo-wrapper:hover img {
+    filter: brightness(1.02);
+  }
+} 
+
+/* 图片详情页面专用样式 */
+.photo-detail-container {
+  @apply relative overflow-hidden;
+}
+
+.photo-detail-container::before {
+  content: '';
+  @apply absolute inset-0 bg-gradient-to-br from-accent/5 via-transparent to-accent-light/5;
+  animation: gradient-shift 8s ease-in-out infinite;
+}
+
+@keyframes gradient-shift {
+  0%, 100% { transform: translateX(0) translateY(0); }
+  25% { transform: translateX(-10px) translateY(-10px); }
+  50% { transform: translateX(10px) translateY(10px); }
+  75% { transform: translateX(-5px) translateY(5px); }
+}
+
+/* 浮动光晕效果 */
+.floating-glow {
+  @apply absolute rounded-full blur-3xl animate-pulse;
+  animation: float-glow 6s ease-in-out infinite;
+}
+
+@keyframes float-glow {
+  0%, 100% { 
+    transform: translateY(0) scale(1);
+    opacity: 0.3;
+  }
+  50% { 
+    transform: translateY(-20px) scale(1.1);
+    opacity: 0.6;
+  }
+}
+
+/* 玻璃拟态卡片增强 */
+.glass-card {
+  @apply backdrop-blur-md bg-white/10 border border-white/20 shadow-2xl;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+}
+
+.glass-card:hover {
+  @apply border-white/30;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.08));
+}
+
+/* 图片容器特效 */
+.photo-container {
+  @apply relative overflow-hidden rounded-2xl;
+  background: linear-gradient(145deg, rgba(18, 18, 18, 0.8), rgba(10, 10, 10, 0.9));
+}
+
+.photo-container::before {
+  content: '';
+  @apply absolute inset-0 bg-gradient-to-r from-accent/20 via-transparent to-accent-light/20;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.photo-container:hover::before {
+  opacity: 1;
+}
+
+/* 信息卡片悬停效果 */
+.info-card {
+  @apply transition-all duration-300;
+  transform-style: preserve-3d;
+}
+
+.info-card:hover {
+  @apply transform scale-[1.02] shadow-xl;
+}
+
+/* 按钮增强效果 */
+.btn-enhanced {
+  @apply relative overflow-hidden transition-all duration-300;
+}
+
+.btn-enhanced::before {
+  content: '';
+  @apply absolute inset-0 bg-gradient-to-r from-accent/20 to-accent-light/20;
+  transform: translateX(-100%);
+  transition: transform 0.3s ease;
+}
+
+.btn-enhanced:hover::before {
+  transform: translateX(0);
+}
+
+/* 全屏模态框增强 */
+.fullscreen-modal {
+  @apply fixed inset-0 z-50;
+  background: radial-gradient(circle at center, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.95));
+}
+
+/* 图片加载动画 */
+.image-loading-container {
+  @apply relative;
+}
+
+.image-loading-spinner {
+  @apply w-16 h-16 border-4 border-accent/30 border-t-accent rounded-full animate-spin;
+  animation: custom-spin 1s linear infinite;
+}
+
+@keyframes custom-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* 浮动信息卡片 */
+.floating-info {
+  @apply absolute bg-black/70 backdrop-blur-sm rounded-lg p-3 text-white text-sm;
+  animation: float-info 3s ease-in-out infinite;
+}
+
+@keyframes float-info {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+/* 渐变文字效果增强 */
+.text-gradient-enhanced {
+  background: linear-gradient(135deg, #F5F5F5 0%, #C8A97E 50%, #A67C52 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* 分割线动画 */
+.animated-divider {
+  @apply border-accent/20;
+  animation: divider-glow 2s ease-in-out infinite;
+}
+
+@keyframes divider-glow {
+  0%, 100% { border-color: rgba(166, 124, 82, 0.2); }
+  50% { border-color: rgba(166, 124, 82, 0.6); }
+}
+
+/* 响应式优化 */
+@media (max-width: 768px) {
+  .photo-detail-container::before {
+    animation: none;
+  }
+  
+  .floating-glow {
+    animation: none;
+  }
+  
+  .glass-card {
+    @apply backdrop-blur-sm;
+  }
+}
+
+/* 深色模式优化 */
+@media (prefers-color-scheme: dark) {
+  .glass-card {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+  }
+  
+  .photo-container {
+    background: linear-gradient(145deg, rgba(18, 18, 18, 0.9), rgba(10, 10, 10, 0.95));
+  }
+}
+
+/* 性能优化 */
+@media (prefers-reduced-motion: reduce) {
+  .floating-glow,
+  .floating-info,
+  .animated-divider {
+    animation: none;
+  }
+  
+  .photo-detail-container::before {
+    animation: none;
+  }
+}
+
+/* 图片详情页面排版优化 */
+.photo-detail-layout {
+  @apply grid grid-cols-1 xl:grid-cols-10 gap-6 lg:gap-8 items-start;
+}
+
+.photo-detail-image-container {
+  @apply xl:col-span-7;
+}
+
+.photo-detail-info-container {
+  @apply xl:col-span-3;
+}
+
+/* 图片容器优化 */
+.photo-container-enhanced {
+  @apply relative overflow-hidden rounded-2xl;
+  background: linear-gradient(145deg, rgba(18, 18, 18, 0.8), rgba(10, 10, 10, 0.9));
+  min-height: 400px;
+}
+
+@media (min-width: 1024px) {
+  .photo-container-enhanced {
+    min-height: 500px;
+  }
+}
+
+/* 信息面板优化 */
+.info-panel-enhanced {
+  @apply backdrop-blur-md bg-white/10 border border-white/20 shadow-2xl rounded-2xl p-4 lg:p-6;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+  position: sticky;
+  top: 6rem;
+  height: fit-content;
+}
+
+.info-panel-enhanced:hover {
+  @apply border-white/30;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.08));
+}
+
+/* 响应式文本优化 */
+.text-responsive-title {
+  @apply text-2xl lg:text-3xl font-bold leading-tight;
+}
+
+.text-responsive-body {
+  @apply text-sm lg:text-base;
+}
+
+.text-responsive-caption {
+  @apply text-xs lg:text-sm;
+}
+
+/* 信息卡片优化 */
+.info-card-enhanced {
+  @apply flex items-center p-2 lg:p-3 bg-white/5 rounded-lg hover:bg-white/10 transition-all duration-300;
+  min-height: 3rem;
+}
+
+@media (min-width: 1024px) {
+  .info-card-enhanced {
+    min-height: 3.5rem;
+  }
+}
+
+.info-card-icon {
+  @apply flex-shrink-0 mr-2 lg:mr-3 text-accent;
+}
+
+.info-card-content {
+  @apply min-w-0 flex-1;
+}
+
+.info-card-label {
+  @apply text-xs lg:text-sm text-secondary-text;
+}
+
+.info-card-value {
+  @apply font-medium text-sm lg:text-base;
+}
+
+/* 浮动信息优化 */
+.floating-info-enhanced {
+  @apply absolute bottom-4 left-4 bg-black/70 backdrop-blur-sm rounded-lg p-2 lg:p-3 text-white;
+  animation: float-info 3s ease-in-out infinite;
+}
+
+.floating-info-item {
+  @apply flex items-center gap-1;
+}
+
+.floating-info-text {
+  @apply text-xs lg:text-sm;
+}
+
+/* 按钮优化 */
+.btn-enhanced-download {
+  @apply relative overflow-hidden transition-all duration-300 text-sm lg:text-base py-3;
+}
+
+.btn-enhanced-download::before {
+  content: '';
+  @apply absolute inset-0 bg-gradient-to-r from-accent/20 to-accent-light/20;
+  transform: translateX(-100%);
+  transition: transform 0.3s ease;
+}
+
+.btn-enhanced-download:hover::before {
+  transform: translateX(0);
+}
+
+/* 间距优化 */
+.spacing-optimized {
+  @apply space-y-2 lg:space-y-3;
+}
+
+.spacing-optimized-lg {
+  @apply space-y-3 lg:space-y-4;
+}
+
+/* 高度对齐优化 */
+.height-aligned {
+  @apply flex items-start;
+}
+
+/* 移动端优化 */
+@media (max-width: 1279px) {
+  .photo-detail-layout {
+    @apply grid-cols-1;
+  }
+  
+  .info-panel-enhanced {
+    position: static;
+    margin-top: 1.5rem;
+  }
+  
+  .photo-container-enhanced {
+    min-height: 350px;
+  }
+}
+
+/* 大屏幕优化 */
+@media (min-width: 1280px) {
+  .photo-detail-layout {
+    @apply gap-8;
+  }
+  
+  .info-panel-enhanced {
+    top: 7rem;
+  }
+}
+
+/* 超宽屏幕优化 */
+@media (min-width: 1536px) {
+  .photo-detail-layout {
+    @apply gap-10;
+  }
+  
+  .info-panel-enhanced {
+    top: 8rem;
+  }
+}
+
+/* 缩放查看器样式 */
+.zoom-viewer {
+  @apply fixed inset-0 bg-black/95 backdrop-blur-sm z-50 flex items-center justify-center;
+}
+
+.zoom-viewer-container {
+  @apply relative w-full h-full flex items-center justify-center overflow-hidden;
+}
+
+.zoom-viewer-image {
+  @apply max-w-none object-contain cursor-move;
+  transition: transform 0.1s ease-out;
+}
+
+.zoom-viewer-image.dragging {
+  transition: none;
+}
+
+.zoom-control-panel {
+  @apply absolute top-4 left-1/2 transform -translate-x-1/2 flex items-center gap-2 bg-black/70 backdrop-blur-sm rounded-lg p-2;
+}
+
+.zoom-control-button {
+  @apply p-2 bg-white/10 rounded text-white hover:bg-accent/80 transition-all duration-300;
+}
+
+.zoom-control-button:disabled {
+  @apply opacity-50 cursor-not-allowed;
+}
+
+.zoom-control-button:not(:disabled):hover {
+  @apply scale-110;
+}
+
+.zoom-level-display {
+  @apply text-white text-sm font-medium min-w-[60px] text-center;
+}
+
+.zoom-drag-hint {
+  @apply absolute bottom-4 left-1/2 transform -translate-x-1/2 bg-black/70 backdrop-blur-sm rounded-lg p-2 text-white text-sm;
+  animation: fade-in-up 0.3s ease-out;
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+/* 图片悬停效果增强 */
+.image-hover-zoom {
+  @apply cursor-pointer transition-all duration-300;
+}
+
+.image-hover-zoom:hover {
+  @apply scale-[1.02] shadow-lg;
+}
+
+/* 缩放按钮组 */
+.zoom-button-group {
+  @apply flex gap-2;
+}
+
+.zoom-button-group .zoom-control-button {
+  @apply flex items-center justify-center;
+}
+
+/* 响应式缩放控制 */
+@media (max-width: 768px) {
+  .zoom-control-panel {
+    @apply top-2 left-2 transform-none;
+  }
+  
+  .zoom-drag-hint {
+    @apply bottom-2 left-2 transform-none;
+  }
+  
+  .zoom-level-display {
+    @apply min-w-[50px] text-xs;
+  }
+}
+
+/* 触摸设备优化 */
+@media (hover: none) and (pointer: coarse) {
+  .zoom-viewer-image {
+    @apply cursor-grab;
+  }
+  
+  .zoom-viewer-image:active {
+    @apply cursor-grabbing;
+  }
+}
+
+/* 键盘导航支持 */
+.zoom-control-button:focus {
+  @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-black;
+}
+
+/* 高对比度模式支持 */
+@media (prefers-contrast: high) {
+  .zoom-control-panel {
+    @apply bg-black border border-white/20;
+  }
+  
+  .zoom-control-button {
+    @apply bg-white/20 border border-white/30;
+  }
+}
+
+/* 减少动画模式 */
+@media (prefers-reduced-motion: reduce) {
+  .zoom-viewer-image {
+    transition: none;
+  }
+  
+  .zoom-control-button {
+    @apply transition-none;
+  }
+  
+  .zoom-drag-hint {
+    animation: none;
+  }
+}

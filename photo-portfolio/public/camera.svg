@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="512" height="512" rx="256" fill="#1A1A1A"/>
+  <g transform="translate(106, 156)">
+    <!-- 相机机身 -->
+    <rect x="10" y="40" width="280" height="160" rx="15" fill="#333333" stroke="#E0E0E0" stroke-width="8"/>
+    <!-- 相机顶部闪光灯部分 -->
+    <rect x="90" y="15" width="120" height="25" rx="5" fill="#444444" stroke="#E0E0E0" stroke-width="5"/>
+    <!-- 镜头外圈 -->
+    <circle cx="150" cy="120" r="70" fill="#222222" stroke="#E0E0E0" stroke-width="8"/>
+    <!-- 镜头内圈 -->
+    <circle cx="150" cy="120" r="50" fill="#111111" stroke="#CCCCCC" stroke-width="5"/>
+    <!-- 镜头内部 -->
+    <circle cx="150" cy="120" r="30" fill="#000000" stroke="#999999" stroke-width="3"/>
+    <!-- 快门按钮 -->
+    <circle cx="260" cy="60" r="15" fill="#E74C3C"/>
+    <!-- 相机细节 -->
+    <rect x="30" y="60" width="40" height="15" rx="3" fill="#444444"/>
+    <rect x="30" y="85" width="25" height="10" rx="2" fill="#444444"/>
+  </g>
+</svg> 
